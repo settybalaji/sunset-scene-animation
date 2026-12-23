@@ -1,0 +1,22 @@
+  :root { --time: 12s; }              /* change this to speed up or slow down */
+  body { margin: 0; height: 100vh; overflow: hidden; background: #7ec8f2;
+         animation: sky var(--time) infinite alternate ease-in-out; }
+  .sun { position: absolute; width: 100px; height: 100px; left: 15%; top: 12%;
+         border-radius: 50%; background: #ffd23f;
+         animation: set var(--time) infinite alternate ease-in-out; }
+  .stars { position: absolute; width: 3px; height: 3px; top: 0; left: 0;
+           border-radius: 50%; color: white; background: currentColor;
+           box-shadow: 10vw 12vh, 25vw 30vh, 38vw 8vh, 52vw 22vh, 63vw 6vh,
+                       71vw 35vh, 82vw 15vh, 93vw 28vh, 46vw 40vh, 5vw 38vh;
+           animation: stars var(--time) infinite alternate ease-in-out; }
+  .hill { position: absolute; bottom: -30vh; width: 90vw; height: 60vh;
+          border-radius: 50%; background: #3f8f5a; }
+  .left  { left: -15vw; }
+  .right { right: -20vw; background: #2f7348; }
+
+  @keyframes sky   { 50% { background: #f28c5b; } 100% { background: #101a3d; } }
+  @keyframes set   { to { transform: translate(40vw, 90vh); background: #ff6b35; } }
+  @keyframes stars { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
+  .controls { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 12px; align-items: center;
+              padding: 10px 14px; border-radius: 8px; background: white; color: #222; font-family: sans-serif; }
+  body.paused, body.paused * { animation-play-state: paused; }
